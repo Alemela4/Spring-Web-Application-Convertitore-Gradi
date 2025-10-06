@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Convertitore di Temperatura</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #c0c0c0;
+            color: black;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            margin-top: 5rem;
+        }
+        form {
+            margin-bottom: 2rem;
+        }
+        input {
+            padding: 0.5rem;
+            border-radius: 5px;
+            border: none;
+            margin-right: 0.5rem;
+        }
+        button {
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            background-color: #0000ff;
+            color: white;
+            border: none;
+        }
+        .result {
+            background-color: #00ffff;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+<h1>Convertitore di Temperatura</h1>
+<form action="/temperature" method="get">
+    <label for="celsius">Inserisci temperatura in °C:</label>
+    <input type="number" step="any" name="celsius" id="celsius" required>
+    <button type="submit">Converti</button>
+</form>
+
+<div class="result" th:if="${celsius != null}">
+    <p>Temperatura in Celsius: <b th:text="${celsius}">0</b> °C</p>
+    <p>Temperatura in Fahrenheit: <b th:text="${fahrenheit}">0</b> °F</p>
+    <p>Temperatura in Kelvin: <b th:text="${kelvin}">0</b> K</p>
+</div>
+</body>
+</html>
